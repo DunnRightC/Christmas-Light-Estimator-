@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dunn Right Creations — Christmas Light Estimator (V9.1)</title>
+<meta name="description" content="Instant Christmas light estimate by Dunn Right Creations (DFW). Priced per foot with 12-inch spacing.">
+<style>
+  :root{
+    --bg:#0b1220; --card:#121a2b; --muted:#9fb0d1; --text:#e9f0ff; --accent:#4da3ff; --accent2:#53e0a4;
+    --border:#22304d; --gold:#ffd55e; --xmas-red:#d24b4b; --xmas-green:#2fb86f;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Helvetica,Arial,sans-serif;min-height:100%}
+  a{color:var(--accent)}
+  header{max-width:1100px;margin:0 auto;padding:20px 16px 0;text-align:left;position:relative}
+  .brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .brand h1{margin:0;font-size:clamp(18px,3vw,24px)}
+  .tag{font-size:12px;color:var(--muted)}
+  .slogan{color:var(--gold);font-size:13px;margin-top:4px}
+  .lights{
+    width:100%;height:20px;margin-top:10px;
+    background: radial-gradient(circle at 10px 10px, var(--xmas-red) 0 4px, transparent 5px),
+                radial-gradient(circle at 40px 10px, var(--xmas-green) 0 4px, transparent 5px),
+                radial-gradient(circle at 70px 10px, #4da3ff 0 4px, transparent 5px);
+    background-size:90px 20px;background-repeat:repeat-x;opacity:.9;
+    filter:drop-shadow(0 0 6px rgba(255,255,255,.15));border-bottom:1px solid var(--border);
+  }
+  body::before, body::after{
+    content:"";position:fixed;left:0;right:0;top:0;bottom:0;pointer-events:none;opacity:.18;
+    background-image:radial-gradient(#fff 1px, transparent 1px), radial-gradient(#fff 1px, transparent 1px);
+    background-size: 3px 3px, 2px 2px; background-position:0 0, 25px 25px; animation:snow 18s linear infinite;
+  }
+  body::after{opacity:.10;animation-duration:28s}
+  @keyframes snow{to{background-position:0 1000px,25px 1025px}}
+  .wrap{max-width:1100px;margin:0 auto;padding:16px;display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:980px){.wrap{grid-template-columns:560px 1fr}}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px}
+  h2{margin:0 0 10px 0;font-size:clamp(18px,3.2vw,22px)}
+  h3{margin:14px 0 8px 0;font-size:16px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  label{display:block;font-size:14px;margin:10px 0 6px;color:#cfe0ff}
+  input,select,button,textarea{
+    width:100%;padding:12px;border-radius:10px;border:1px solid var(--border);background:#0e1627;color:#e9f0ff;font-size:14px;outline:none;
+  }
+  textarea{min-height:110px;resize:vertical}
+  input[type="number"]{appearance:textfield}
+  input::placeholder,textarea::placeholder{color:#9ab0d4}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .muted{color:var(--muted);font-size:12px}
+  .total{font-size:28px;font-weight:700}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 14px;border-radius:12px;border:1px solid var(--border);cursor:pointer;transition:transform .03s ease}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--xmas-green);color:#072214;border-color:transparent;font-weight:700}
+  .btn-outline{background:transparent;color:var(--text)}
+  .btn-success{background:var(--xmas-red);color:#2b0707;border-color:transparent;font-weight:700}
+  .grid{display:grid;gap:10px}
+  .line{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--border);align-items:baseline}
+  .line b{font-weight:600}
+  .line small{color:var(--muted)}
+  .divider{height:1px;background:var(--border);margin:10px 0}
+  .footer-note{font-size:12px;color:var(--muted)}
+  .right-sticky{position:sticky;top:12px;height:fit-content}
+  .alert{background:#18102a;border:1px solid #3d2a72;padding:10px;border-radius:10px;color:#d8caff;font-size:13px}
+  .kv{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+  .copyright{color:var(--muted);font-size:12px;text-align:center;margin-top:8px}
+  .thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+  .thumbs img{width:92px;height:92px;object-fit:cover;border-radius:10px;border:1px solid var(--border)}
+  .notice{background:#3b2b00;border:1px solid #705300;color:var(--gold);border-radius:10px;padding:10px;font-size:12.5px}
+  .tiny{font-size:11px;color:#cbd8f5}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M5 12c3-6 11-6 14 0" stroke="#53e0a4" stroke-width="2" stroke-linecap="round"/>
+      <path d="M5 12c3 6 11 6 14 0" stroke="#4da3ff" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="7" cy="12" r="1.5" fill="#53e0a4"/><circle cx="12" cy="12" r="1.5" fill="#4da3ff"/><circle cx="17" cy="12" r="1.5" fill="#53e0a4"/>
+    </svg>
+    <div>
+      <h1 id="bizName">Dunn Right Creations — Christmas Light Estimator</h1>
+      <div class="tag">Grand Prairie, TX • Per-foot pricing • 12&quot; bulb spacing</div>
+      <div class="slogan">✨ Shine Bright. Dunn Right. ✨</div>
+    </div>
+  </div>
+  <div class="lights"></div>
+</header>
+
+<div class="wrap">
+  <section class="card">
+    <h2>🎄 Project Details</h2>
+    <div class="notice" style="margin-bottom:8px;">
+      Reminder this is just a estimate, attach photos of home so we can give you a more accurate price for your <b>home holiday lighting vision</b>. Estimates are not final and will be reviewed before proceeding with installation.
+    </div>
+    <p class="muted">Enter your measurements. Rough estimates are fine — we’ll confirm during the onsite visit.</p>
+
+    <h3>Contact</h3>
+    <div class="grid">
+      <div class="row">
+        <div><label>Name</label><input id="name" placeholder="Jane Doe"></div>
+        <div><label>Phone</label><input id="phone" placeholder="(682) 300-6825"></div>
+      </div>
+      <div class="row">
+        <div><label>Email</label><input id="email" type="email" placeholder="dunnrightcreations1@gmail.com"></div>
+        <div><label>ZIP (DFW area)</label><input id="zip" placeholder="75052"></div>
+      </div>
+      <div><label>Address (optional)</label><input id="address" placeholder="123 Main St, Grand Prairie, TX"></div>
+    </div>
+
+    <h3>Photos of Your Home</h3>
+    <p class="muted">Add front of house and any areas you want lit. (Photos preview here. When the email opens, please attach the same photos.)</p>
+    <input id="photos" type="file" accept="image/*" multiple>
+    <div id="photoThumbs" class="thumbs"></div>
+
+    <h3>Describe what you would like us to light up for you?</h3>
+    <textarea id="description" placeholder="Example: Roofline and upper ridge, 3 windows, 2 trees (trunks + canopy), driveway stakes, 2 wreaths by the entry…"></textarea>
+
+    <h3>Linear Footage</h3>
+    <div class="grid">
+      <div class="row">
+        <div><label>Roofline (eaves) — ft</label><input id="roof_ft" type="number" min="0" value="0"></div>
+        <div><label>Steep / Ridge / 2-story — ft</label><input id="ridge_ft" type="number" min="0" value="0"></div>
+      </div>
+      <div class="row">
+        <div><label>Windows/doors outline — ft</label><input id="windows_ft" type="number" min="0" value="0"></div>
+        <div><label>Walkway/driveway — ft</label><input id="walk_ft" type="number" min="0" value="0"></div>
+      </div>
+      <div class="row">
+        <div><label>Ground stake line — ft</label><input id="stakes_ft" type="number" min="0" value="0"></div>
+      </div>
+    </div>
+
+    <h3>Trees & Greenery</h3>
+    <div class="grid">
+      <div class="row">
+        <div><label>Tree trunk wrap — ft</label><input id="trunk_ft" type="number" min="0" value="0"></div>
+        <div><label>Bushes/Shrubs — qty</label><input id="bush_qty" type="number" min="0" value="0"><div class="muted">Tip: Count one per small bush or section of greenery.</div></div>
+      </div>
+      <div class="row">
+        <div><label>Wreaths — qty (36&quot; pre-lit)</label><input id="wreath_qty" type="number" min="0" value="0"></div>
+        <div><label>&nbsp;</label><div class="muted">36&quot; wreath price: $100/ea.</div></div>
+      </div>
+    </div>
+
+    <h3>Options</h3>
+    <div class="grid">
+      <div class="row">
+        <div class="switch"><input id="include_timer" type="checkbox" checked> <label for="include_timer">Include outdoor smart timer</label></div>
+      </div>
+      <div class="row">
+        <div><label>Discount code (optional)</label><input id="discount_code" placeholder="e.g., NEIGHBOR10"></div>
+        <div><label>Preferred install week</label>
+          <select id="install_week">
+            <option>This week</option><option>Next week</option><option>Early November</option>
+            <option>Mid November</option><option>Late November</option><option>Early December</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <details>
+      <summary>Measurement help & spacing</summary>
+      <p class="muted">We price by the foot with <b>12&quot; bulb spacing</b> (C9). That’s roughly one bulb per foot on straight runs. For trees and bushes we estimate by coverage. We’ll confirm exact counts on site.</p>
+    </details>
+  </section>
+
+  <aside class="card right-sticky">
+    <h2>🎁 Your Instant Estimate</h2>
+    <div class="kv" id="bizInfo"></div>
+    <div class="notice" style="margin:10px 0 0 0;">
+      Reminder this is just a estimate, attach photos of home so we can give you a more accurate price for your <b>home holiday lighting vision</b>. Estimates are not final and will be reviewed before proceeding with installation.
+    </div>
+    <div id="lines" class="grid" style="margin-top:10px"></div>
+
+    <div class="divider"></div>
+    <div class="grid">
+      <div class="line"><span>Subtotal</span><b id="subtotal">$0.00</b></div>
+      <div class="line"><span>New customer discount</span><b id="newdisc">-$0.00</b></div>
+      <div class="line"><span>Promo discount</span><b id="promodisc">-$0.00</b></div>
+      <div class="line" style="border-bottom:none"><span class="total">Final Estimated Total</span><span class="total" id="grand">$0.00</span></div>
+    </div>
+
+    <div class="grid" style="margin-top:12px">
+      <button class="btn btn-primary" id="requestBtn">Request This Estimate</button>
+      <button class="btn btn-outline" id="pdfBtn">Save/Print PDF</button>
+      <button class="btn btn-success" id="shareBtn">Copy Shareable Link</button>
+    </
